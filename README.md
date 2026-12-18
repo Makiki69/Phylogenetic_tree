@@ -23,7 +23,7 @@ Phylogenetic_tree/
 | Tree reconstruction | FastME | Micromamba `phylo310` |
 | Scheduling | SLURM | Mantis HPC |
 
-Versions
+***Versions***
 | Packages | Version |
 |--- | --- |
 |NCBI Datasets| 18.41.1 |
