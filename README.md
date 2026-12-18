@@ -38,7 +38,7 @@ Phylogenetic_tree/
 | `ref_genomes.sh` | 4 | 16 GB | 24 h | `general` |
 | `fastme_tree.sh` | Not specified | Not specified | Not specified | `general` |
 
-The FastME job therefore depends on site defaults. **Do not interpret these requests as measured resource consumption.** Retrieve actual job metrics where available:
+The FastME job therefore depends on randomized defaults. **Do not interpret these requests as measured resource consumption.** Retrieve actual job metrics where available:
 
 ```bash
 sacct -j JOB_ID --format=JobID,JobName,Elapsed,AllocCPUS,ReqMem,MaxRSS,State
