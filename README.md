@@ -87,8 +87,6 @@ sbatch loading_refgenomes/ref_genomes.sh
 
 ## 2. Compute genomic distances
 
-The supplied `fastme_tree.sh` uses these commands:
-
 ```bash
 mash sketch -o leptospira *.fasta *.fna
 mash triangle leptospira.msh > mash.dist
@@ -98,11 +96,9 @@ fastme -i mash.phylip -o mash_tree.nwk
 
 Run from the directory containing the genome FASTA files and the conversion script, or update the paths explicitly. The wildcards must match at least one file, and sample names must be unique and traceable to accession IDs. Mash uses default sketch and k-mer parameters in this script; record the installed Mash version and defaults. No reference-based alignment is performed.
 
-**Important:** The original FastME command ends with `mash_tree.nwk:`. Remove the trailing colon. The original script also uses `export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH`; with `set -u`, an unset `LD_LIBRARY_PATH` needs safe expansion such as `${LD_LIBRARY_PATH:-}`.
-
 ## 3. Convert Mash triangular output to PHYLIP
 
-`mash_phylip.py` reads the number of genomes from the first line of `mash.dist`, fills a symmetric matrix from the lower triangle, and writes a PHYLIP-style distance matrix (`mash.phylip`).
+`mash_phylip.py` reads the number of genomes from the first line of `mash.dist`, fills a symmetric matrix from the lower triangle, and writes a PHYLIP-style distance matrix (`mash.phylip`), a distance matrix format FastMe accepts to generate a phylogenetic tree.
 
 Before using the matrix with FastME, check:
 
@@ -119,7 +115,12 @@ The supplied converter does **not** currently implement these validation checks.
 
 FastME reads `mash.phylip` and writes `mash_tree.nwk` in Newick format. The tree can be viewed in **iTOL**, **FigTree**, or R with **ape**.
 
-The supplied script does not specify a FastME inference method or bootstrap procedure. Record the defaults for the installed FastME version. Do not report bootstrap support unless support was actually calculated.
+The supplied script does not specify a FastME inference method or bootstrap procedure. Please feel to replace fastme line in the script using this line: 
+
+```bash
+fastme -i mash.phylip -b 100 -o mash_boot.nwk
+```
+Why bootstrap? It'll give you a consensus tree that appears at least 95% of the times of random sampling from your input files, to give assurance of your tree being potentially valid. 
 
 ## Outputs
 
@@ -131,25 +132,17 @@ The supplied script does not specify a FastME inference method or bootstrap proc
 | `mash_tree.nwk` | FastME Newick tree |
 | SLURM `.out` / `.err` | Run logs |
 
-## Interpretation and limitations
+## Extra Notes
 
+- run line by line to ensure each line runs smoothly
+- If there's any issues during the run, check your {name}.err and {name}.out files for more info
 - Mash estimates genomic dissimilarity from k-mer sketches. Mash distance is not ANI, a SNP count, or a calibrated time estimate.
-- Poor assemblies, missing sequence, contamination, and uneven taxon sampling can affect distances and topology.
 - A distance tree is useful for exploratory clustering and broad genomic relationships, but close-isolate inference may warrant a core-genome SNP or single-copy-orthologue phylogeny.
 - Include suitable outgroups and reference diversity before interpreting rooting or species relationships. The script does not explicitly root the tree.
 - Preserve accession versions, original FASTA files, software versions, matrix labels, and job logs.
-
-## Reproducibility checklist
-
-- [ ] Reference accession list and download date recorded
-- [ ] All reference files verified
-- [ ] Input assemblies quality checked
-- [ ] Software versions and Mash defaults recorded
-- [ ] FASTA sample labels unique
-- [ ] PHYLIP matrix validated
-- [ ] FastME settings recorded
-- [ ] SLURM job ID and actual usage recorded
-- [ ] Newick tree and intermediate matrices archived
+  
+## Limitations
+-  Poor assemblies, missing sequence, contamination, and uneven taxon sampling can affect distances and topology.
 
 ## Author
 
