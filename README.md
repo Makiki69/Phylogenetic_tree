@@ -24,11 +24,13 @@ Phylogenetic_tree/
 | Scheduling | SLURM | Mantis HPC |
 
 Versions
-| **Packages** | **Version** |
+| Packages | Version |
+|--- | --- |
 |NCBI Datasets| 18.41.1 |
 |Mash | 2.3 |
 |FastME | 2.1.6.3 |
 |Python | 3.10 |
+
 ## HPC resource requests
 
 | Script | CPUs | Memory | Wall time | QOS |
