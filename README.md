@@ -10,10 +10,8 @@ Phylogenetic_tree/
 │   └── ref_genomes.sh       # NCBI reference genome retrieval
 └── fastme_tree/
     ├── fastme_tree.sh       # Mash sketch, distance calculation, FastME
-    └── mash_phylip.py      # Mash triangle to PHYLIP matrix
+    └── Mash_phylip.py      # Mash triangle to PHYLIP matrix
 ```
-
-> The original shell script calls `Mash_Phylip.py`, whereas the repository screenshot shows `mash_phylip.py`. Linux is case-sensitive: use the actual filename consistently.
 
 ## Software and environment
 
