@@ -23,8 +23,12 @@ Phylogenetic_tree/
 | Tree reconstruction | FastME | Micromamba `phylo310` |
 | Scheduling | SLURM | Mantis HPC |
 
-Versions of NCBI Datasets, Mash, FastME and Python were **not recorded** in the provided scripts. For reproducibility, capture `datasets version`, `mash --version`, `fastme --help` (or your installed version command), and `python3 --version`, along with the environment export.
-
+Versions
+| **Packages** | **Version** |
+|NCBI Datasets| 18.41.1 |
+|Mash | 2.3 |
+|FastME | 2.1.6.3 |
+|Python | 3.10 |
 ## HPC resource requests
 
 | Script | CPUs | Memory | Wall time | QOS |
